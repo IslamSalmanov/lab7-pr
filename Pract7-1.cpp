@@ -1,30 +1,29 @@
 #include <iostream>
 #include <string>
-using namespace std;
-//Шифрование шифром Цезаря
-string ch(const string& t, int s){
-    string res=t;
-    for(char & c : res){
-        if (isalpha(static_cast<unsigned char>(c))){
-            char b=isupper(static_cast<unsigned char>(c)) ? 'A' : 'a';
-            c=(c-b+s%26+26)%26+b;
-        }
-    }
-    return res;
+#include <regex>
+
+bool validateEmail(const std::string& email) {
+    std::regex pattern(R"(^[\w.+-]+@[\w-]+\.[\w.-]+$)");
+    return std::regex_match(email, pattern);
 }
-int main(){
-    //Ввод данных
-    string n;
-    cout << "Введите строку: ";
-    getline(cin, n);
-    int a;
-    cout << "Введите сдвиг: ";
-    cin >> a;
-    //Шифрование
-    string h=ch(n,a);
-    //Вывод 
-    cout << "Оригинал: " << n << "\n";
-    cout << "Шифр: " << h << "\n";
-    cout << "Дешифрование: " << ch(h, (0-a)) << "\n";
+
+bool validatePhone(const std::string& phone) {
+    std::regex pattern(R"(^\+?7[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$)");
+    return std::regex_match(phone, pattern);
+}
+
+bool validateUrl(const std::string& url) {
+    std::regex pattern(R"(^https?://[\w.-]+\.[a-z]{2,}(/[\w./-]*)?$)");
+    return std::regex_match(url, pattern);
+}
+
+int main() {
+    std::cout << std::boolalpha;
+
+    std::cout << "Email valid: " << validateEmail("ivan@example.com") << "\n";
+    std::cout << "Email invalid: " << validateEmail("invalid@") << "\n";
+    std::cout << "Phone valid: " << validatePhone("+7 (999) 123-45-67") << "\n";
+    std::cout << "URL valid: " << validateUrl("https://example.com") << "\n";
+
     return 0;
 }
