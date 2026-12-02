@@ -1,17 +1,23 @@
-import re
+def hif(t: str, s: int) -> str:
+    # Шифрование текста шифром Цезаря
+    m = []
+    for ch in t:
+        if ch.isalpha():
+            b = ord("A") if ch.isupper() else ord("a")
+            sh = (ord(ch) - b + s) % 26 + b
+            m.append(chr(sh))
+        else:
+            m.append(ch)
+    return "".join(m)
 
 
-def pal(t: str) -> bool:
-    # Удаление знаков препинания, пробелов и приведение к нижнему регистру
-    cl = re.sub(r"[^\w]", " ", t.lower())
-    # Разворачивает строку и выполнеяет проверку
-    return cl == cl[::-1]
-
-
-# Ввод строки
+# Ввод данных
 n = input("Введите строку: ")
-# Проверка является ли число палиндромом
-if pal(n):
-    print(f'Строка: "{n}" - палиндром')
-else:
-    print(f'Строка: "{n}" - не палиндром')
+a = int(input("Введите сдвиг: "))
+# Шифрование и дешифрование
+h = hif(n, a)
+deh = hif(h, 0 - a)
+# Вывод
+print(f"Оригинал: {n}")
+print(f"Шифр: {h}")
+print(f"Дешифрование: {deh}")
