@@ -1,19 +1,22 @@
-st = [
-    ("Иван", 25, 4.5),
-    ("Мария", 22, 4.85),
-    ("Пётр", 30, 4.2),
-    ("Анна", 20, 4.95),
-]
+import re
 
-# Заголовок
-print(f"{'Имя':<10} {'Возраст':>8} {'Балл':>8}")
-print("-" * 28)
 
-# Данные
-for n, a, b in st:
-    print(f"{n:<10} {a:>8} {b:>8.2f}")
+def extract_and_sum(t: str) -> tuple[list[float], float]:
+    # Извлечение целых и вещественных чисел
+    n = re.findall(r"-?\d+(?:\.\d+)?", t)
+    num = [float(x) for x in n]
+    return num, sum(num)
 
-# Итого
-print("-" * 28)
-srb = sum(s[2] for s in st) / len(st)
-print(f"{'Средний балл':<10} {'':>8} {srb:>8.2f}")
+
+# Ввод текста
+a = input("Введите текст: ")
+nums, b = extract_and_sum(a)
+
+# Вывод результата с проверкой краевого случая
+if nums:
+    fnums = [int(n) if n.is_integer() else n for n in nums]
+    fb = int(b) if b.is_integer() else round(b, 4)
+    print(f"Найденные числа: {', '.join(map(str, fnums))}")
+    print(f"Сумма чисел: {fb}")
+else:
+    print("Числа в тексте не найдено")

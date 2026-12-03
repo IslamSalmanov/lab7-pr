@@ -1,41 +1,58 @@
 #include <iostream>
 #include <vector>
-#include <tuple>
 #include <iomanip>
-#include <string>
-#include <numeric>
+using namespace std;
 
-int main() {
-    std::vector<std::tuple<std::string, int, double>> st = {
-        {"Иван", 25, 4.5},
-        {"Мария", 22, 4.85},
-        {"Пётр", 30, 4.2},
-        {"Анна", 20, 4.95},
-    };
-
-    // Заголовок
-    std::cout << std::left << std::setw(10) << "Имя"
-              << std::right << std::setw(8) << "Возраст"
-              << std::setw(8) << "Балл" << "\n";
-    std::cout << std::string(28, '-') << "\n";
-
-    // Данные
-    std::cout << std::fixed << std::setprecision(2);
-    double sb = 0;
-
-    for (const auto& [n, a, b] : st) {
-        std::cout << std::left << std::setw(10) << n
-                  << std::right << std::setw(8) << a
-                  << std::setw(8) << b << "\n";
-        sb += b;
+int main(){
+    string n;
+    cout << "Введите текст: ";
+    getline(cin, n);
+    
+    double sum = 0;
+    vector<double> m;
+    
+    int i = 0;
+    while(i < n.size()){
+        // Пропускаем нецифровые символы (кроме точки и запятой — они могут быть частью числа)
+        while(i < n.size() && !isdigit(n[i])){
+            i++;
+        }
+        if(i < n.size()){
+            double num = 0;
+            // Целая часть
+            while(i < n.size() && isdigit(n[i])){
+                num = num * 10 + (n[i] - '0');
+                i++;
+            }
+            // Дробная часть (точка или запятая)
+            if(i < n.size() && (n[i] == '.' || n[i] == ',')){
+                // Проверяем, что после точки/запятой идёт цифра
+                if(i + 1 < n.size() && isdigit(n[i+1])){
+                    i++; // пропускаем точку/запятую
+                    double frac = 0.1;
+                    while(i < n.size() && isdigit(n[i])){
+                        num += (n[i] - '0') * frac;
+                        frac *= 0.1;
+                        i++;
+                    }
+                }
+            }
+            m.push_back(num);
+            sum += num;
+        }
     }
-
-    // Итого
-    std::cout << std::string(28, '-') << "\n";
-    double srb = sb / st.size();
-    std::cout << std::left << std::setw(10) << "Средний балл"
-              << std::right << std::setw(8) << ""
-              << std::setw(8) << srb << "\n";
-
+    cout << fixed << setprecision(2);  // ← 2 знака после запятой
+    if(m.empty()){
+        cout << "В тексте нет чисел!" << "\n";
+        return 0;
+    }
+    int k = 0;
+    cout << "Все числа в тексте: ";
+    while(k < m.size()){
+        cout << m[k] << " ";
+        k++;
+    }
+    cout << "\n";
+    cout << "Сумма чисел: " << sum << "\n";
     return 0;
 }
